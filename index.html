@@ -20,7 +20,7 @@ nav a:hover{color:#993D26!important}#consulting a:hover{color:#173842}
 a:focus-visible{outline:2px solid #132832;outline-offset:4px}
 .mc{transition:transform .9s cubic-bezier(.3,.7,.2,1)}
 @media (prefers-reduced-motion: reduce){.mc{transition:none}}
-@media (max-width: 760px){.stage{margin:0 -24px}.seen{justify-content:flex-start!important}.seen>span{flex:1 0 100%}.seen .out{min-height:44px!important;font-size:19px!important}.seen img{height:32px!important}}
+@media (max-width: 760px){section{padding-top:68px!important;padding-bottom:68px!important}#top{padding:0!important}section[aria-label]{padding-top:24px!important;padding-bottom:24px!important}.stage{margin:0 -24px;height:506px!important;touch-action:pan-y}.mc{height:486px!important}.mc>div:first-child{height:220px!important}.seen{justify-content:flex-start!important}.seen>span{flex:1 0 100%}.seen .out{min-height:44px!important;font-size:19px!important}.seen img{height:32px!important}}
 @media print{[data-rise],[data-push]{opacity:1!important;transform:none!important}}
 .lab{font-size:13px;line-height:1.4;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#59666B}
 </style>
@@ -260,6 +260,14 @@ tabs.forEach((t, n) => t.addEventListener('click', () => pick(n)));
 toggle.addEventListener('click', () => { playing = !playing; draw(); });
 root.addEventListener('mouseenter', () => { held = true; }); root.addEventListener('mouseleave', () => { held = false; });
 root.addEventListener('focusin', () => { held = true; }); root.addEventListener('focusout', () => { held = false; });
+let from = null;
+const stage = root.querySelector('.stage');
+stage.addEventListener('touchstart', (e) => { from = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+stage.addEventListener('touchend', (e) => {
+if (!from) return;
+const dx = e.changedTouches[0].clientX - from[0], dy = e.changedTouches[0].clientY - from[1]; from = null;
+if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { if (e.cancelable) e.preventDefault(); pick((front + (dx < 0 ? 1 : cards.length - 1)) % cards.length); }
+});
 setInterval(() => { if (playing && !held && !site.still.matches) { front = (front + 1) % cards.length; draw(); } }, 6000);
 draw();
 </script>
