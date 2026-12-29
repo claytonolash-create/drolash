@@ -20,6 +20,8 @@ nav a:hover{color:#993D26!important}#consulting a:hover{color:#173842}
 a:focus-visible{outline:2px solid #132832;outline-offset:4px}
 .mc{transition:transform .9s cubic-bezier(.3,.7,.2,1)}
 @media (prefers-reduced-motion: reduce){.mc{transition:none}}
+.turn{display:none}
+@media (max-width: 660px){header nav{width:100%;justify-content:space-between;column-gap:12px!important}.turn{display:block;flex:0 0 100%;height:0}header nav a:nth-of-type(n+4){margin-top:-4px}}
 @media (max-width: 760px){section{padding-top:68px!important;padding-bottom:68px!important}#top{padding:0!important}section[aria-label]{padding-top:24px!important;padding-bottom:24px!important}.stage{margin:0 -24px;height:506px!important;touch-action:pan-y}.mc{height:486px!important}.mc>div:first-child{height:220px!important}.seen{justify-content:flex-start!important}.seen>span{flex:1 0 100%}.seen .out{min-height:44px!important;font-size:19px!important}.seen img{height:32px!important}}
 @media print{[data-rise],[data-push]{opacity:1!important;transform:none!important}}
 .lab{font-size:13px;line-height:1.4;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#59666B}
@@ -33,6 +35,7 @@ a:focus-visible{outline:2px solid #132832;outline-offset:4px}
 <a href="#work" style="color: #132832; text-decoration: none; padding: 10px 0">Research</a>
 <a href="#papers" style="color: #132832; text-decoration: none; padding: 10px 0">Papers &amp; Writing</a>
 <a href="#media" style="color: #132832; text-decoration: none; padding: 10px 0">Media</a>
+<span class="turn"></span>
 <a href="#talks" style="color: #132832; text-decoration: none; padding: 10px 0">Talks</a>
 <a href="#cv" style="color: #132832; text-decoration: none; padding: 10px 0">CV</a>
 <a href="#consulting" style="color: #132832; text-decoration: none; padding: 10px 0">Collaborations</a>
@@ -192,7 +195,7 @@ a:focus-visible{outline:2px solid #132832;outline-offset:4px}
 <div style="flex: 1 1 420px; min-width: 0">
 <h2 data-rise="" style="margin: 0 0 16px; font-family: Newsreader, Georgia, serif; font-size: clamp(38px, 3.75vw, 48px); line-height: 1.06; font-weight: 400; letter-spacing: -0.02em">Contact</h2>
 <p style="margin: 0 0 8px"><a href="mailto:claytonolash@gmail.com" style="font-size: 24px; color: #993D26">claytonolash@gmail.com</a></p>
-<p style="margin: 0"><a href="https://www.linkedin.com/in/clayton-olash-md-925285a7/" style="font-size: 24px; color: #993D26">LinkedIn</a></p>
+<p style="margin: 0"><a href="https://www.linkedin.com/in/clayton-olash-md-925285a7/" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 24px; color: #993D26"><svg aria-hidden="true" width="26" height="30" fill="#0A66C2" style="flex: none" viewBox="0 0 448 512"><!-- Icon: Font Awesome Free, CC BY 4.0, fontawesome.com/license/free --><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg>LinkedIn</a></p>
 </div>
 </div>
 <p style="margin: 64px 0 0; font-size: 15px; max-width: 720px; color: #59666B">Disclosure: I am a co-founder of Wearable Medicine, Inc., which develops wearable brain stimulation devices. Views here are my own. This site does not offer medical advice.</p>
