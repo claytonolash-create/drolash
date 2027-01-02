@@ -133,13 +133,30 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format('woff2')}
 body{margin:0;background:#FFFFFF}
 a{color:#993D26;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#132832;text-decoration-thickness:2px}
-nav a:hover{color:#993D26!important}#consulting a:hover{color:#173842}
+#consulting a:hover{color:#173842}
 a:focus-visible{outline:2px solid #132832;outline-offset:4px}
 .mc{transition:transform .9s cubic-bezier(.3,.7,.2,1)}
 @media (prefers-reduced-motion: reduce){.mc{transition:none}}
-.turn{display:none}
+.hero{position:relative;background:#132832;color:#FFFFFF}
+.hero-img{display:block;width:100%;aspect-ratio:16/9;max-height:860px;object-fit:cover;object-position:50% 100%;filter:grayscale(1)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(rgba(13,26,33,.92),rgba(13,26,33,.72) 16%,rgba(13,26,33,.2) 46%,rgba(13,26,33,.12));pointer-events:none}
+.bar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px max(clamp(24px,4vw,56px),calc((100vw - 1168px)/2))}
+.bar h1{margin:0;font-size:clamp(29px,3.1vw,40px);line-height:1.1;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.bar a{color:#FFFFFF;text-decoration:none}
+.tabs{display:flex;gap:18px;font:600 15px/1.3 Inter,system-ui,sans-serif}
+.tabs a{padding:10px 8px 8px;border-bottom:2px solid #FFFFFF}.tabs a:hover{color:#FFFFFF!important;background:rgba(255,255,255,.16)}
+.menu{display:none;position:relative;font:600 16px/1.3 Inter,system-ui,sans-serif}
+.menu summary{list-style:none;cursor:pointer;padding:12px 12px 8px;border-bottom:2px solid #FFFFFF}.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:calc(100% + 8px);width:210px;padding:8px 0;background:#0A161C;box-shadow:0 8px 28px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.menu nav a{padding:12px 20px}.menu nav a:hover{color:#FFFFFF!important;background:rgba(255,255,255,.14)}
+.hero a:focus-visible,.menu summary:focus-visible{outline-color:#FFFFFF}
+.hero-box{position:absolute;z-index:2;top:19%;left:max(clamp(24px,4vw,56px),calc((100vw - 1168px)/2));width:min(440px,42%);box-sizing:border-box;padding:28px 30px 22px;background:#132832}
+.hero-box p{margin:0;font-size:clamp(20px,1.9vw,24px);line-height:1.45;text-wrap:pretty}
+.hero-box a{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;color:#FFFFFF;font-weight:600}.hero-box a:hover{color:#FFFFFF}
+@media (max-width:1020px){.tabs{display:none}.menu{display:block}}
+@media (max-width:700px){.bar{padding:16px 24px}.hero-img{aspect-ratio:1/1;object-position:72% 100%}.hero-box{position:relative;top:auto;left:auto;width:auto;margin:-72px 24px 0;padding:24px 24px 16px}.hero{background:#FFFFFF;padding-bottom:20px}.hero-shade{bottom:auto;height:100vw}.bar h1{font-size:clamp(22px,7.4vw,32px)}}
 .pic-r,.pic-l{width:66%;margin:0}.pic-r{width:48%;margin-left:auto}figcaption{text-wrap:balance}.pair{display:flex;justify-content:space-between}.pair figure{width:48%;margin:0}@media (min-width: 661px){.pair{justify-content:flex-start;gap:4%}.pair figure{width:34%}}.pic-l{width:48%}
-@media (max-width: 660px){.pic-r,.pic-l{width:auto}.pic-r{margin:0 0 0 24px}.pic-l{margin:0 24px 0 0}header nav{width:100%;justify-content:space-between;column-gap:12px!important}.turn{display:block;flex:0 0 100%;height:0}header nav a:nth-of-type(n+4){margin-top:-4px}}
+@media (max-width: 660px){.pic-r,.pic-l{width:auto}.pic-r{margin:0 0 0 24px}.pic-l{margin:0 24px 0 0}}
 @media (max-width: 760px){section{padding-top:68px!important;padding-bottom:68px!important}#top{padding:0!important}section[aria-label]{padding-top:24px!important;padding-bottom:24px!important}.stage{margin:0 -24px;height:506px!important;touch-action:pan-y}.mc{height:486px!important}.mc>div:first-child{height:220px!important}.seen{gap:14px 8px!important}.seen>span{flex:1 0 100%}.seen .out{flex-direction:column;gap:8px!important;min-height:0!important;font-size:clamp(13px,3.9vw,18px)!important;white-space:nowrap}.seen img{height:clamp(28px,8.2vw,40px)!important}}
 @media print{[data-rise],[data-push]{opacity:1!important;transform:none!important}}
 .lab{font-size:13px;line-height:1.4;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#59666B}
@@ -148,25 +165,36 @@ a:focus-visible{outline:2px solid #132832;outline-offset:4px}
 <body>
 <div style="background: #FFFFFF; color: #132832; font-family: Cabin, system-ui, sans-serif; font-size: 18px; line-height: 1.6">
 <section id="top">
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 40px; padding: 16px max(clamp(24px, 4vw, 56px), calc((100vw - 1168px) / 2))">
-<nav aria-label="Main" style="font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 28px">
-<a href="#work" style="color: #132832; text-decoration: none; padding: 10px 0">Research</a>
-<a href="#papers" style="color: #132832; text-decoration: none; padding: 10px 0">Papers &amp; Writing</a>
-<a href="#media" style="color: #132832; text-decoration: none; padding: 10px 0">Media</a>
-<span class="turn"></span>
-<a href="#talks" style="color: #132832; text-decoration: none; padding: 10px 0">Talks</a>
-<a href="#cv" style="color: #132832; text-decoration: none; padding: 10px 0">CV</a>
-<a href="#consulting" style="color: #132832; text-decoration: none; padding: 10px 0">Collaborations</a>
-<a href="#contact" style="color: #132832; text-decoration: none; padding: 10px 0">Contact</a>
+<div class="hero">
+<img data-push="" fetchpriority="high" src="img/talk.jpg" alt="Clayton Olash speaking at a podium to a conference audience" class="hero-img">
+<div class="hero-shade"></div>
+<header class="bar">
+<h1>Clayton Olash,&nbsp;MD</h1>
+<nav class="tabs" aria-label="Main">
+<a href="#about">About</a>
+<a href="#work">Research</a>
+<a href="#papers">Papers</a>
+<a href="#media">Media</a>
+<a href="#talks">Talks</a>
+<a href="#cv">CV</a>
+<a href="#consulting">Collaborations</a>
+<a href="#contact">Contact</a>
 </nav>
+<details class="menu"><summary>Menu</summary><nav aria-label="Main menu">
+<a href="#about">About</a>
+<a href="#work">Research</a>
+<a href="#papers">Papers</a>
+<a href="#media">Media</a>
+<a href="#talks">Talks</a>
+<a href="#cv">CV</a>
+<a href="#consulting">Collaborations</a>
+<a href="#contact">Contact</a>
+</nav></details>
 </header>
-<h1 style="margin: 0; padding: 28px max(clamp(24px, 4vw, 56px), calc((100vw - 1168px) / 2)) 32px; font-family: Cabin, system-ui, sans-serif; font-weight: 500; font-size: clamp(36px, calc(12px + 8.4vw), 130px); line-height: 0.98; letter-spacing: -0.012em">Clayton Olash,&nbsp;<span style="font-size: 0.42em; letter-spacing: 0.01em">MD</span></h1>
-<div>
-<div style="padding: 0 max(clamp(24px, 4vw, 56px), calc((100vw - 1168px) / 2)) 44px">
-<p style="margin: 0; max-width: 860px; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.5; text-wrap: pretty">I am an interventional psychiatrist and researcher exploring novel approaches to treating neuropsychiatric disorders.</p>
-<a href="#work" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; color: #993D26; font-weight: 600">See research<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"></path></svg></a>
+<div class="hero-box">
+<p>I am an interventional psychiatrist and researcher exploring novel approaches to treating neuropsychiatric disorders.</p>
+<a href="#work">See research<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"></path></svg></a>
 </div>
-<div style="width: 100%; aspect-ratio: 2 / 1; overflow: hidden"><img data-push="" fetchpriority="high" src="img/talk.jpg" alt="Clayton Olash speaking at a podium to a conference audience" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform-origin: 60% 75%; filter: grayscale(1)"></div>
 </div>
 </section>
 <section aria-label="As seen in" style="background: #FFFFFF; color: #132832; border-top: 1px solid rgba(19, 40, 50, 0.3); border-bottom: 1px solid rgba(19, 40, 50, 0.3); padding: 28px clamp(24px, 4vw, 56px)">
@@ -380,6 +408,9 @@ const wake = () => { if (!site.frame) { site.last = 0; site.frame = requestAnima
 addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake); addEventListener('load', wake);
 site.still.addEventListener('change', wake); wake();
 
+const menu = document.querySelector('.menu');
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
 const root = document.querySelector('[data-carousel]'), cards = [...root.querySelectorAll('[data-card]')], tabs = [...root.querySelectorAll('[data-tab]')], toggle = root.querySelector('[data-toggle]');
 const spots = { front: ['none', 3], right: ['translateX(52%) translateZ(-340px) rotateY(-38deg)', 1], back: ['translateZ(-680px)', 0], left: ['translateX(-52%) translateZ(-340px) rotateY(38deg)', 1] };
 let front = 0, playing = true, held = false;
